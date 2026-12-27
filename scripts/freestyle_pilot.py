@@ -106,7 +106,8 @@ def main():
     (args.out / 'request.json').write_bytes(request_bytes)
     (args.out / 'inputs.sha256.json').write_text(json.dumps(
         {name: digest(content.encode()) for name, content in files.items()}, indent=2) + '\n')
-    headers = {'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'}
+    headers = {'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json',
+               'User-Agent': 'AIsimpV/1.0'}
     handlers = [NoRedirect]
     if profile.get('auth') == 'local-gateway':
         headers['x-opencode-session'] = uuid.uuid4().hex
