@@ -138,7 +138,8 @@ def api_request(run, number):
     if hashlib.sha256(payload).hexdigest() != record['request_sha256']:
         raise ValueError('API request changed after capture')
     key = api_key(profile)
-    headers = {'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'}
+    headers = {'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json',
+               'User-Agent': 'AIsimpV/1.0'}
     handlers = [NoRedirect]
     if profile.get('auth') == 'local-gateway':
         headers['x-opencode-session'] = ledger['gateway_session_id']
